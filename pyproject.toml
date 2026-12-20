@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wishengine-core"
+version = "0.1.0"
+description = "Open-source orthogonal verifiable primitive specification, static contract checker, and 8-domain free seed runner for WishEngine (许愿机)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "PhysMat Lab", email = "hello@physmatlab.com" }]
+
+[project.scripts]
+wish-core = "wishengine_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

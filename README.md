@@ -1,0 +1,28 @@
+# WishEngine Core（许愿机 · 开放基元契约语言底座）
+
+> **理念**：**创作者即使用者，彼此实现愿望（Creators Wish, Primitives Fulfill）。**
+>
+> 这是 **许愿机（WishEngine）** 最底层的免费开源基石：一套零第三方依赖的**正交可验证计算基元契约语言（Open `.mf` / `.wish` Intent Spec）+ 开源白盒裁判 + 8 大黄金领域免费开源种子包**。
+
+## 为什么免费开放最底层基元语言？
+1. **统一接口契约，消灭重复造轮子**：所有创作者用同一套极薄意图契约（`unit` 量纲、`where / ensure / contract { tol }` 边界不变量、`pipe` 正交无环组合）描述自己的算法接口。
+2. **契约全开源，秘方留本地**：别人只看你的公开契约与开源白盒裁判分数，你的私有内核代码与权重 100% 留在你自己的机器里（配合 `blackbox-node-bridge` Ed25519 本地签名接入）。
+3. **8 大 GitHub 黄金领域开箱即跑免费种子**：
+   - `dev-ops`（AI 报错压缩 & 假测试拦截）
+   - `3d-optics`（5 通道 PBR+SSS 能量守恒光学）
+   - `compute-opt`（GPU 屋顶线与量化降本审计）
+   - `llm-eval`（大模型白盒诊断 & RAG 忠实度审计）
+   - `vision-media`（`<1/255` 感知无损美学压缩）
+   - `data-doc`（零丢行 JSON/表格确定性清洗）
+   - `sec-audit`（零正则密钥/私钥防泄漏防火墙）
+   - `sci-sim`（`<1e-6` 能量守恒辛积分物理校验）
+
+## 30 秒本地实跑 8 域开源种子
+
+```bash
+# 校验一份开源意图基元契约
+python -m wishengine_core.cli check examples/jade_optics.mf
+
+# 一键在本地把 8 大黄金领域的免费开源种子全部跑一遍并产出 SHA-256 防篡改战报 Merkle 根
+python -m wishengine_core.cli run-seeds
+```
