@@ -1,0 +1,49 @@
+// WishEngine Open Showcase Case #2: Cross-Domain 3D Optics -> Perceptual Lossless -> Symplectic Wave
+// Linked Open Wish: wish_b12bf8cf4044 | GitHub Seeds: PhysMat-SSS x aesthetic-compress-probe x wishengine-core
+unit Flux
+unit Pixel
+unit J
+
+gene gene_optics_energy(in inp: any, mut state: any) domain 3d-optics contract { tol: 0.00392, max_ops: 120000 } {
+  let res = op_optics_energy_field(12, inp.target_ior)
+  state.albedo_samples = res.albedo_samples
+  state.specular_samples = res.specular_samples
+  state.normal_vectors = res.normal_vectors
+  state.thickness_samples = res.thickness_samples
+  state.albedo_mean = res.albedo_mean
+  state.specular_mean = res.specular_mean
+  state.normal_len_err = res.normal_len_err
+  state.thickness_min = res.thickness_min
+  state.thickness_max = res.thickness_max
+  state.optics_speedup_x = res.speedup_x
+  state.speedup_x = res.speedup_x
+  state.pixels = res.albedo_samples
+}
+
+gene gene_pareto_quantize(in inp: any, mut state: any) domain vision-media contract { tol: 0.00392, max_ops: 80000 } {
+  let pix = state.pixels
+  if len(pix) == 0 {
+    pix = inp.pixels
+  }
+  let res = op_quantize_pareto_8bit(pix)
+  state.reconstructed_pixels = res.reconstructed_pixels
+  state.max_l_inf_err = res.max_l_inf_err
+  state.psnr_db = res.psnr_db
+  state.size_reduction_pct = res.size_reduction_pct
+}
+
+gene gene_symplectic_wave(in inp: any, mut state: any) domain sci-sim contract { tol: 0.000001, max_ops: 120000 } {
+  let res = op_symplectic_verlet(inp.omega, inp.q0, inp.p0, inp.dt, 64)
+  state.trajectory = res.trajectory
+  state.energy_drift_ppb = res.energy_drift_ppb
+  state.max_energy_drift = res.max_energy_drift
+  state.cfl_stable = res.cfl_stable
+  state.symplectic_speedup_x = res.speedup_x
+  state.speedup_x = res.speedup_x
+}
+
+pipe pipe_case_jade_optics_pareto_wave(in inp: any, mut out: any) contract { tol: 0.00392, max_ops: 250000 } {
+  gene_optics_energy(inp, out)
+  gene_pareto_quantize(inp, out)
+  gene_symplectic_wave(inp, out)
+}

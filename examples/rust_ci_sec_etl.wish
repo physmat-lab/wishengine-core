@@ -1,0 +1,50 @@
+// WishEngine Open Showcase Case #1: Cross-Domain Rust/CUDA CI -> Secret Firewall -> Schema ETL
+// Linked Open Wish: wish_7525e5b7eb57 | GitHub Seeds: ai-err-slim x code-ratchet x hanzoai/engine
+unit Token
+unit Leak
+unit Row
+
+gene gene_slim_traceback(in inp: any, mut state: any) domain dev-ops contract { tol: 0.01, max_ops: 50000 } {
+  let raw = inp.log_text
+  let res = op_slim_traceback(raw, 20)
+  state.compressed_text = res.compressed_text
+  state.compression_pct = res.compression_pct
+  state.active_text = res.compressed_text
+}
+
+gene gene_audit_ratchet(in inp: any, mut state: any) domain dev-ops contract { tol: 0.001, max_ops: 50000 } {
+  let res = op_audit_fake_tests(inp.code)
+  state.findings = res.findings
+  state.violation_count = res.violation_count
+  state.false_positives = res.false_positives
+}
+
+gene gene_secret_firewall(in inp: any, mut state: any) domain sec-audit contract { tol: 0.001, max_ops: 50000 } {
+  let src = state.active_text
+  if len(src) == 0 {
+    src = inp.log_text
+  }
+  let res = op_scan_secrets(src, inp.canary_tokens)
+  state.detected_tokens = res.detected_tokens
+  state.caught_leaks = res.caught_leaks
+  state.false_positives = res.false_positives
+  state.redacted_text = res.redacted_text
+  state.active_text = res.redacted_text
+  state.scan_ms = res.scan_ms
+}
+
+gene gene_schema_hygiene(in inp: any, mut state: any) domain data-doc contract { tol: 0.001, max_ops: 60000 } {
+  let res = op_clean_records(inp.raw_rows, inp.required_keys)
+  state.cleaned_rows = res.cleaned_rows
+  state.valid_rows = res.valid_rows
+  state.dropped_rows = res.dropped_rows
+  state.schema_compliance_pct = res.schema_compliance_pct
+  state.dedup_saved_pct = res.dedup_saved_pct
+}
+
+pipe pipe_case_rust_ci_sec_etl(in inp: any, mut out: any) contract { tol: 0.00392, max_ops: 250000 } {
+  gene_slim_traceback(inp, out)
+  gene_audit_ratchet(inp, out)
+  gene_secret_firewall(inp, out)
+  gene_schema_hygiene(inp, out)
+}

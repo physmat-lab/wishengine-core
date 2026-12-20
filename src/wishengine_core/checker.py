@@ -61,8 +61,9 @@ def check_intent_source(source: str) -> dict[str, Any]:
             tok = code[5:].split("=")[0].strip()
             if tok:
                 units.append(tok)
-        elif code.startswith("intent "):
-            name = code[7:].split("(")[0].strip()
+        elif code.startswith("intent ") or code.startswith("gene "):
+            prefix_len = 7 if code.startswith("intent ") else 5
+            name = code[prefix_len:].split("(")[0].strip()
             if name:
                 intents.append(name)
         elif code.startswith("pipe "):

@@ -1,0 +1,44 @@
+// WishEngine Open Showcase Case #3: Cross-Domain GPU Roofline -> RAG Citation Verifier -> Secret Guard
+// Linked Open Wish: wish_37759a1b8f95 | GitHub Seeds: gpu-roofline-probe x llm-sink-xray x hanzoai/ml
+unit Rate = GB / Sec
+unit Claim
+unit Leak
+
+gene gene_gpu_roofline(in inp: any, mut state: any) domain compute-opt contract { tol: 0.01, max_ops: 50000 } {
+  let res = op_gpu_roofline(inp.gpu_model, inp.gpu_count, inp.util_pct, inp.params_b, 8)
+  state.gpu_model = res.gpu_model
+  state.peak_bw_gbs = res.peak_bw_gbs
+  state.measured_bw_gbs = res.measured_bw_gbs
+  state.ridge_flops_per_byte = res.ridge_flops_per_byte
+  state.model_footprint_gb = res.model_footprint_gb
+  state.recoverable_pct = res.recoverable_pct
+  state.monthly_savings_usd = res.monthly_savings_usd
+}
+
+gene gene_rag_verifier(in inp: any, mut state: any) domain llm-eval contract { tol: 0.01, max_ops: 60000 } {
+  let res = op_verify_rag_citations(inp.evidence_chunks, inp.candidate_claims)
+  state.claims = res.claims
+  state.supported_claims = res.supported_claims
+  state.hallucinated_claims = res.hallucinated_claims
+  state.faithfulness_pct = res.faithfulness_pct
+}
+
+gene gene_secret_firewall(in inp: any, mut state: any) domain sec-audit contract { tol: 0.001, max_ops: 50000 } {
+  let src = state.active_text
+  if len(src) == 0 {
+    src = inp.text
+  }
+  let res = op_scan_secrets(src, inp.canary_tokens)
+  state.detected_tokens = res.detected_tokens
+  state.caught_leaks = res.caught_leaks
+  state.false_positives = res.false_positives
+  state.redacted_text = res.redacted_text
+  state.active_text = res.redacted_text
+  state.scan_ms = res.scan_ms
+}
+
+pipe pipe_case_gpu_roofline_rag_sec(in inp: any, mut out: any) contract { tol: 0.00392, max_ops: 250000 } {
+  gene_gpu_roofline(inp, out)
+  gene_rag_verifier(inp, out)
+  gene_secret_firewall(inp, out)
+}

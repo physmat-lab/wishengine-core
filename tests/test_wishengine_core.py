@@ -24,6 +24,16 @@ class WishEngineCoreTests(unittest.TestCase):
         self.assertFalse(bad_res["ok"])
         self.assertTrue(any("max_iter" in e for e in bad_res["errors"]))
 
+    def test_cross_domain_wish_examples_validate_cleanly(self) -> None:
+        ex_dir = Path(__file__).resolve().parent.parent / "examples"
+        wish_files = sorted(ex_dir.glob("*.wish"))
+        self.assertGreaterEqual(len(wish_files), 3)
+        for wf in wish_files:
+            res = check_intent_source(wf.read_text(encoding="utf-8"))
+            self.assertTrue(res["ok"], f"{wf.name} failed: {res}")
+            self.assertGreaterEqual(len(res["intents"]), 3)
+            self.assertGreaterEqual(len(res["pipes"]), 1)
+
     def test_run_all_eight_golden_domain_seeds_produce_verifiable_merkle_chain(self) -> None:
         report = run_all_open_seeds()
         self.assertEqual(report["domains_covered"], 8)
