@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+src/wishengine_core/__init__.py
+src/wishengine_core/checker.py
+src/wishengine_core/cli.py
+src/wishengine_core.egg-info/PKG-INFO
+src/wishengine_core.egg-info/SOURCES.txt
+src/wishengine_core.egg-info/dependency_links.txt
+src/wishengine_core.egg-info/entry_points.txt
+src/wishengine_core.egg-info/top_level.txt
+tests/test_wishengine_core.py
