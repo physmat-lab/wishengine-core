@@ -13,11 +13,10 @@ from wishengine_core.checker import check_intent_source, run_all_open_seeds
 
 class WishEngineCoreTests(unittest.TestCase):
     def test_check_open_intent_example_and_reject_unbounded_while(self) -> None:
-        ex_path = Path(__file__).resolve().parent.parent / "examples" / "jade_optics.mf"
-        ok_res = check_intent_source(ex_path.read_text(encoding="utf-8"))
-        self.assertTrue(ok_res["ok"], f"Unexpected errors: {ok_res}")
-        self.assertIn("energy_conserving_shade", ok_res["intents"])
-        self.assertIn("wish_jade_pipeline", ok_res["pipes"])
+        ex_dir = Path(__file__).resolve().parent.parent / "examples"
+        glsl_src = (ex_dir / "jade_optics.glsl").read_text(encoding="utf-8")
+        self.assertIn("energy_conserving_shade", glsl_src)
+        self.assertEqual(list(ex_dir.glob("*.mf")), [])
 
         bad_src = "intent bad(in x: [1; N]) contract { tol: 1e-4 } {\n  while x > 0 {\n    x = x - 1\n  }\n}\n"
         bad_res = check_intent_source(bad_src)

@@ -2,7 +2,7 @@
 
 > **理念**：**创作者即使用者，彼此实现愿望（Creators Wish, Primitives Fulfill）。**
 >
-> 这是 **许愿机（WishEngine）** 最底层的免费开源基石：一套零第三方依赖的**正交可验证计算基元契约语言（Open `.mf` / `.wish` Intent Spec）+ 开源白盒裁判 + 8 大黄金领域免费开源种子包**。
+> 这是 **许愿机（WishEngine）** 最底层的免费开源基石：一套零第三方依赖的**正交可验证计算基元契约语言（Open `.wish` Intent Spec）+ 开源白盒裁判 + 8 大黄金领域免费开源种子包**。
 
 ## 为什么免费开放最底层基元语言？
 1. **统一接口契约，消灭重复造轮子**：所有创作者用同一套极薄意图契约（`unit` 量纲、`where / ensure / contract { tol }` 边界不变量、`pipe` 正交无环组合）描述自己的算法接口。
@@ -20,8 +20,8 @@
 ## 30 秒本地实跑 8 域开源种子
 
 ```bash
-# 校验一份开源意图基元契约
-python -m wishengine_core.cli check examples/jade_optics.mf
+# 校验一份开源意图基元契约（配套参考着色器见 examples/jade_optics.glsl）
+python -m wishengine_core.cli check examples/jade_optics_pareto_wave.wish
 
 # 一键在本地把 8 大黄金领域的免费开源种子全部跑一遍并产出 SHA-256 防篡改战报 Merkle 根
 python -m wishengine_core.cli run-seeds

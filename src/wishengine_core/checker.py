@@ -41,7 +41,7 @@ def _merkle(hashes: list[str]) -> str:
 
 
 def check_intent_source(source: str) -> dict[str, Any]:
-    """Static verification for open .mf/.wish intent contracts (zero regex)."""
+    """Static verification for open .wish intent contracts (zero regex)."""
     units: list[str] = []
     intents: list[str] = []
     pipes: list[str] = []
