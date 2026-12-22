@@ -1,5 +1,7 @@
 # WishEngine Core（许愿机 · 开放基元契约语言底座）
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-physmat-lab-wishengine-core-31f43415/badge.svg)](https://www.tensorblock.co/mcp/servers/github-physmat-lab-wishengine-core-31f43415)
+
 > **理念**：**创作者即使用者，彼此实现愿望（Creators Wish, Primitives Fulfill）。**
 >
 > 这是 **许愿机（WishEngine）** 最底层的免费开源基石：一套零第三方依赖的**正交可验证计算基元契约语言（Open `.wish` Intent Spec）+ 开源白盒裁判 + 8 大黄金领域免费开源种子包**。
