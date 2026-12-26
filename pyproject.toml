@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wishengine-core"
-version = "0.1.1"
+version = "0.1.2"
 description = "Open-source orthogonal verifiable primitive specification, static contract checker, and 8-domain free seed runner for WishEngine (许愿机)."
 readme = "README.md"
 license = { text = "MIT" }
