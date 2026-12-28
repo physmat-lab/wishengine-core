@@ -1,37 +1,61 @@
-# WishEngine Core（许愿机 · 开放基元契约语言底座）
+<div align="center">
 
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-physmat-lab-wishengine-core-31f43415/badge.svg)](https://www.tensorblock.co/mcp/servers/github-physmat-lab-wishengine-core-31f43415)
+# WishEngine Core — 17-Tool Zero-Login Streamable HTTP MCP Gateway
 
-> **理念**：**创作者即使用者，彼此实现愿望（Creators Wish, Primitives Fulfill）。**
->
-> 这是 **许愿机（WishEngine）** 最底层的免费开源基石：一套零第三方依赖的**正交可验证计算基元契约语言（Open `.wish` Intent Spec）+ 开源白盒裁判 + 8 大黄金领域免费开源种子包**。
+**Deterministic AI Coding Guardrails · 90% Traceback Compression · GPU Roofline · Zero-Import WASM32 Solvers · Base USDC x402**
 
-## 为什么免费开放最底层基元语言？
-1. **统一接口契约，消灭重复造轮子**：所有创作者用同一套极薄意图契约（`unit` 量纲、`where / ensure / contract { tol }` 边界不变量、`pipe` 正交无环组合）描述自己的算法接口。
-2. **契约全开源，秘方留本地**：别人只看你的公开契约与开源白盒裁判分数，你的私有内核代码与权重 100% 留在你自己的机器里（配合 `blackbox-node-bridge` Ed25519 本地签名接入）。
-3. **8 大 GitHub 黄金领域开箱即跑免费种子**：
-   - `dev-ops`（AI 报错压缩 & 假测试拦截）
-   - `3d-optics`（5 通道 PBR+SSS 能量守恒光学）
-   - `compute-opt`（GPU 屋顶线与量化降本审计）
-   - `llm-eval`（大模型白盒诊断 & RAG 忠实度审计）
-   - `vision-media`（`<1/255` 感知无损美学压缩）
-   - `data-doc`（零丢行 JSON/表格确定性清洗）
-   - `sec-audit`（零正则密钥/私钥防泄漏防火墙）
-   - `sci-sim`（`<1e-6` 能量守恒辛积分物理校验）
+[![MCP Live](https://img.shields.io/badge/MCP_Endpoint-17_Tools_Live-0E0E0E?style=for-the-badge&logo=cloudflare&logoColor=5EEAD4)](https://physmatlab.com/mcp.html)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-Published-0E0E0E?style=for-the-badge&logoColor=E5C185)](https://physmatlab.com/mcp.html)
+[![Glama Uptime](https://img.shields.io/badge/Glama_Connector-100%25_Healthy-0E0E0E?style=for-the-badge&logoColor=5EEAD4)](https://physmatlab.com/mcp.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0E0E0E?style=for-the-badge&logoColor=FAFAFA)](./LICENSE)
 
-## 30 秒本地实跑 8 域开源种子
+</div>
+
+<p align="center">
+  <img src="https://physmatlab.com/assets/hero/hero_mcp_monolith.jpg" alt="PhysMat 17-Tool Streamable HTTP MCP & Zero-Import WASM32 Edge Gateway" width="100%" />
+</p>
+
+## 15-Second Connect (Zero Login · Zero OAuth)
+
+Add this block to `.mcp.json` (Cursor, Claude Code, Windsurf, VS Code, or Cline):
+
+```json
+{
+  "mcpServers": {
+    "physmat-guardrails": {
+      "type": "streamable-http",
+      "url": "https://api.physmatlab.com/mcp"
+    }
+  }
+}
+```
+
+Or via Claude Code CLI:
 
 ```bash
-# 校验一份开源意图基元契约（配套参考着色器见 examples/jade_optics.glsl）
-python -m wishengine_core.cli check examples/jade_optics_pareto_wave.wish
-
-# 一键在本地把 8 大黄金领域的免费开源种子全部跑一遍并产出 SHA-256 防篡改战报 Merkle 根
-python -m wishengine_core.cli run-seeds
+claude mcp add --transport http physmat-guardrails https://api.physmatlab.com/mcp
 ```
+
+## 17 Live Deterministic MCP Tools
+
+| Category | Tools Exposed at `POST https://api.physmatlab.com/mcp` |
+| :--- | :--- |
+| **AI Coding & CI Guardrails** | `compress_traceback` (~90% token cut), `audit_code_ratchet` (blocks fake tests), `verify_deliverable_guardrail` (AST + Solidity math + physics) |
+| **GPU FinOps & Compliance** | `estimate_gpu_roofline` (H100/A100/B200/4090 waste), `audit_pdf_ada_compliance` (ISO 14289-1 PDF/UA-1), `verify_license_status` |
+| **Zero-Import WASM32 Solvers** | `compute_quant_greeks_dd` (7.2 KB BS Greeks + 106-bit DD), `audit_color_aces_apca` (7.4 KB ACES/OKLab/APCA), `audit_physical_conservation` (2.1 KB) |
+| **Verifiable DAG & Proof Ledger** | `resolve_wish_intent`, `submit_wish`, `list_wishes`, `pledge_wish`, `fulfill_wish`, `discover_verified_pipelines`, `run_verified_pipeline`, `inspect_proof_ledger` |
+
+## Pricing & Autonomous Agent Rail (x402)
+
+- **Free Tier**: Single-call diagnostics require zero signup and zero API keys.
+- **Batch & CI Unlock**: `$9` one-time Starter (200 batch calls, no subscription) or `$39/mo` Pro at [physmatlab.com/mcp.html](https://physmatlab.com/mcp.html).
+- **Autonomous x402**: 14 Base Mainnet USDC pay-per-call routes discovered automatically at [`/.well-known/x402.json`](https://api.physmatlab.com/.well-known/x402.json).
+
 ---
 
-## Hosted Zero-Login MCP, Base Mainnet x402 & Pro / Enterprise Suite
+### Part of the PhysMat Lab Open-Core Ecosystem
 
-- **Connect Instant Remote MCP (Zero Login Free Tier)**: `https://api.physmatlab.com/mcp` — [Live Browser Sandbox & .mcp.json Setup](https://physmatlab.com/mcp.html?utm_source=github&utm_medium=readme&utm_campaign=wishengine-core)
-- **Official Base Mainnet x402 Signal & Tool Manifest**: [`https://api.physmatlab.com/.well-known/x402.json`](https://api.physmatlab.com/.well-known/x402.json) (PayAI gasless EIP-3009 USDC, `.05–.25/call` + 5 free live samples at [`/qed/v1/sample/tomo`](https://api.physmatlab.com/qed/v1/sample/tomo))
-- **Pro & Commercial Licensing**: [RatchetGuard Pro ($39/mo) · 4K PBR+SSS Studio Pack ($19–) · 5-Day GPU Roofline Audit ($3,500)](https://physmatlab.com/pricing.html?utm_source=github&utm_medium=readme&utm_campaign=wishengine-core) · [Enterprise NDA & Custom Pipelines](https://physmatlab.com/enterprise.html?utm_source=github&utm_medium=readme&utm_campaign=wishengine-core)
+- **Interactive Web Sandbox**: [Open Interactive 17-Tool MCP Sandbox](https://physmatlab.com/mcp.html)
+- **Zero-Login 17-Tool MCP**: `https://api.physmatlab.com/mcp` ([Setup Guide](https://physmatlab.com/mcp.html))
+- **Engineering Benchmarks & Journal**: [physmatlab.com/blog.html](https://physmatlab.com/blog.html)
+- **Support & Commercial Licensing**: `hello@physmatlab.com` · `licensing@physmatlab.com`
